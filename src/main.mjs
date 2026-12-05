@@ -101,7 +101,7 @@ function renderReceipt() {
     text = kind === "pool"
       ? "데모 풀이 생성되었습니다."
       : received
-        ? `스왑 완료! ${tokenName(!aToB)} ${formatAmount(BigInt(received))}개를 받았습니다.`
+        ? `스왑이 완료됐어요. ${tokenName(!aToB)} ${formatAmount(BigInt(received))}개를 받았습니다.`
         : "스왑이 확인되었습니다. 실제 수령량 기록을 다시 조회할 수 있습니다.";
   }
   if (status === "failed") text = "거래가 실패했습니다. 서명을 열어 Devnet 기록을 확인할 수 있습니다.";

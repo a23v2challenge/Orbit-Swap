@@ -2,6 +2,7 @@ node_modules/
 dist/
 target/
 .cache/
+.impeccable/questions/*.state.json
 coverage/
 playwright-report/
 test-results/
