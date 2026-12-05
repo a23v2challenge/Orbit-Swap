@@ -8,12 +8,7 @@ const appearanceMenu = document.getElementById("appearance-menu");
 const appearanceStorageKey = "orbit-swap:appearance";
 const validModes = new Set(["light", "dark"]);
 const validThemes = new Set(["green", "blue", "violet", "amber"]);
-const themeColors = {
-  green: { light: "#e2eee4", dark: "#14261a" },
-  blue: { light: "#e0edf4", dark: "#142b3a" },
-  violet: { light: "#ece5f6", dark: "#21152f" },
-  amber: { light: "#f3e8d4", dark: "#302417" },
-};
+const browserChrome = { light: "#f5f5f4", dark: "#131516" };
 
 const systemMode = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 let appearance = { mode: systemMode, theme: "green" };
@@ -29,7 +24,7 @@ try {
 function applyAppearance(save = false) {
   document.documentElement.dataset.orbitMode = appearance.mode;
   document.documentElement.dataset.orbitTheme = appearance.theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColors[appearance.theme][appearance.mode]);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", browserChrome[appearance.mode]);
   for (const button of appearanceMenu.querySelectorAll("[data-mode]")) {
     button.setAttribute("aria-pressed", String(button.dataset.mode === appearance.mode));
   }
@@ -90,7 +85,7 @@ dialog.innerHTML = `
       <p></p>
     </section>
     <div class="orbit-guide-actions">
-      <a target="_blank" rel="noopener noreferrer">공식 문서에서 더 보기 <span aria-hidden="true">↗</span></a>
+      <a target="_blank" rel="noopener noreferrer">공식 문서에서 더 보기</a>
       <button type="button" class="secondary" autofocus>닫기</button>
     </div>
   </div>

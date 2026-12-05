@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-21T03:46:49Z",
+  "title": "Design System: Orbit Swap",
+  "extensions": {
+    "typographyMeta": {
+      "amount": {
+        "displayName": "Ledger Amount",
+        "purpose": "Tabular swap quantities and settlement values."
+      }
+    },
+    "shadows": [
+      {
+        "name": "appearance-menu",
+        "value": "0 12px 30px rgba(9, 16, 11, 0.18)",
+        "purpose": "Separates the open appearance menu from the header."
+      },
+      {
+        "name": "dialog",
+        "value": "0 12px 36px rgba(0, 0, 0, 0.18)",
+        "purpose": "Lifts review and completion dialogs above the workspace."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-transition",
+        "value": "140ms ease",
+        "purpose": "Color and border changes on buttons and appearance controls."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "workspace-stack",
+        "value": "760px"
+      },
+      {
+        "name": "compact-controls",
+        "value": "420px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "description": "Product mark, appearance control, Devnet status, and wallet action in one compact row.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><svg class=\"ds-mark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h15m-3-3 3 3-3 3M20 17H5m3-3-3 3 3 3\"></path></svg><span>Orbit Swap</span></a><div class=\"ds-nav-actions\"><button class=\"ds-appearance-toggle\" type=\"button\" aria-label=\"화면 설정\" aria-expanded=\"false\"><svg class=\"ds-appearance-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5v2M12 18.5v2M20.5 12h-2M5.5 12h-2m14.51-6.01-1.42 1.42M7.41 16.59l-1.42 1.42m12.02 0-1.42-1.42M7.41 7.41 5.99 5.99\"></path><circle cx=\"12\" cy=\"12\" r=\"4\"></circle></svg></button><span class=\"ds-network\" data-state=\"online\">Devnet</span><button class=\"ds-button-primary ds-wallet\" type=\"button\">Phantom 연결</button></div></header>",
+      "css": ".ds-nav { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--border); color: var(--ink); } .ds-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 17px; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; } .ds-mark { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .ds-nav-actions { display: flex; align-items: center; gap: 8px; } .ds-appearance-toggle { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 1px solid var(--border); border-radius: var(--control-radius); color: var(--muted); background: var(--surface); transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease; } .ds-appearance-toggle:hover, .ds-appearance-toggle[aria-expanded=\"true\"] { color: var(--ink); background: var(--surface-raised); } .ds-appearance-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; } .ds-appearance-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-network { min-height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border: 1px solid var(--border); border-radius: var(--control-radius); color: var(--muted); background: var(--surface); font-size: 13px; } .ds-network::before { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--positive); content: \"\"; } .ds-button-primary { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; padding: 9px 14px; border: 1px solid var(--accent); border-radius: var(--control-radius); color: var(--on-accent); background: var(--accent); font: inherit; font-size: 14px; font-weight: 600; transition: background-color 140ms ease, border-color 140ms ease; } .ds-button-primary:hover:not(:disabled) { filter: brightness(1.08); } .ds-button-primary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; } .ds-wallet { min-height: 36px; padding: 7px 11px; font-size: 13px; }",
+      "refersTo": "button-primary"
+    },
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Full-width or compact action using the selected theme accent.",
+      "html": "<button class=\"ds-button-primary\" type=\"button\">거래 내용 확인</button>",
+      "css": ".ds-button-primary { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; padding: 9px 14px; border: 1px solid var(--accent); border-radius: var(--control-radius); color: var(--on-accent); background: var(--accent); font: inherit; font-size: 14px; font-weight: 600; transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease; } .ds-button-primary:hover:not(:disabled) { filter: brightness(1.08); } .ds-button-primary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; } .ds-button-primary:disabled { color: var(--quiet); background: var(--surface-raised); border-color: var(--border); }"
+    },
+    {
+      "name": "Secondary Action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Neutral surface action for pool setup and dialog cancellation.",
+      "html": "<button class=\"ds-button-secondary\" type=\"button\">데모 풀 만들기</button>",
+      "css": ".ds-button-secondary { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; padding: 9px 14px; border: 1px solid var(--border); border-radius: var(--control-radius); color: var(--ink); background: var(--surface); font: inherit; font-size: 14px; font-weight: 600; transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease; } .ds-button-secondary:hover:not(:disabled) { background: var(--surface-raised); } .ds-button-secondary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; } .ds-button-secondary:disabled { color: var(--quiet); background: var(--surface); border-color: var(--border); }"
+    },
+    {
+      "name": "Amount Field",
+      "kind": "input",
+      "refersTo": "amount-field",
+      "description": "Inset amount entry with a clear token label and tabular digits.",
+      "html": "<label class=\"ds-amount-field\"><span class=\"ds-amount-label\">보내는 수량</span><input class=\"ds-amount-input\" inputmode=\"decimal\" value=\"1\" aria-invalid=\"false\"><span class=\"ds-balance\">잔액 12.500000</span></label>",
+      "css": ".ds-amount-field { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--control-radius); background: var(--surface); } .ds-amount-label { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 500; } .ds-amount-input { width: 100%; min-width: 0; padding: 4px 0; border: 0; border-radius: 4px; color: var(--ink); background: transparent; font: inherit; font-size: 28px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; font-feature-settings: \"tnum\"; } .ds-amount-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; } .ds-amount-input[aria-invalid=\"true\"] { color: var(--negative); } .ds-balance { color: var(--muted); font-family: var(--num-font); font-size: 12px; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Token Unit",
+      "kind": "chip",
+      "refersTo": "token-unit",
+      "description": "A non-interactive token label adjacent to each amount.",
+      "html": "<span class=\"ds-token-unit\"><span class=\"ds-token-mark\">A</span>Token A</span>",
+      "css": ".ds-token-unit { min-height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 5px 8px; border: 1px solid var(--border); border-radius: var(--control-radius); color: var(--ink); background: var(--panel); font-size: 13px; font-weight: 500; white-space: nowrap; } .ds-token-mark { width: 24px; height: 24px; display: inline-grid; place-items: center; border: 1px solid var(--border); border-radius: 5px; color: var(--muted); background: var(--surface-raised); font-family: var(--num-font); font-size: 11px; font-weight: 500; }"
+    },
+    {
+      "name": "Network Status",
+      "kind": "chip",
+      "description": "Compact neutral badge with a semantic connection dot.",
+      "html": "<span class=\"ds-network\" data-state=\"online\">Devnet 연결됨</span>",
+      "css": ".ds-network { min-height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border: 1px solid var(--border); border-radius: var(--control-radius); color: var(--muted); background: var(--surface); font-size: 13px; white-space: nowrap; } .ds-network::before { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--quiet); content: \"\"; } .ds-network[data-state=\"online\"]::before { background: var(--positive); } .ds-network[data-state=\"error\"]::before { background: var(--negative); }"
+    },
+    {
+      "name": "Swap Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Flat working surface around amount entry and quote details.",
+      "html": "<section class=\"ds-panel\"><h2>스왑</h2><div class=\"ds-inset\">보내는 수량 <strong>1.000000 SOL</strong></div></section>",
+      "css": ".ds-panel { min-width: 0; padding: 24px; border: 1px solid var(--border); border-radius: var(--panel-radius); color: var(--ink); background: var(--panel); } .ds-panel h2 { margin: 0 0 16px; font: inherit; font-size: 17px; line-height: 1.4; font-weight: 600; } .ds-inset { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--control-radius); color: var(--muted); background: var(--surface); font-size: 13px; } .ds-inset strong { color: var(--ink); font: inherit; font-size: 26px; font-weight: 500; font-family: var(--num-font); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Quote Ledger Row",
+      "kind": "custom",
+      "description": "Thin ruled label and value row for fees, slippage, and minimum output.",
+      "html": "<dl class=\"ds-ledger\"><div><dt>스왑 수수료</dt><dd>0.30% · 0.003000 SOL</dd></div><div><dt>최소 수령량</dt><dd>0.991026 Token B</dd></div></dl>",
+      "css": ".ds-ledger { margin: 0; padding-top: 4px; border-top: 1px solid var(--border); } .ds-ledger div { min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; } .ds-ledger dt { color: var(--muted); } .ds-ledger dd { margin: 0; color: var(--ink); text-align: right; font-family: var(--num-font); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }"
+    },
+    {
+      "name": "Selected Appearance Option",
+      "kind": "chip",
+      "description": "Mode or accent choice with an explicit selected state.",
+      "html": "<button class=\"ds-theme-choice\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-theme-swatch\"></span>그린</button>",
+      "css": ".ds-theme-choice { min-height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 7px; color: var(--ink); background: var(--surface); font: inherit; font-size: 13px; text-align: left; transition: border-color 140ms ease, background-color 140ms ease; } .ds-theme-choice:hover { background: var(--surface-raised); } .ds-theme-choice[aria-pressed=\"true\"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); } .ds-theme-swatch { width: 12px; height: 12px; flex: 0 0 12px; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 50%; background: #43845a; } .ds-theme-choice:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Settlement Ledger",
+    "overview": "Orbit Swap treats each swap as an inspectable execution record. Neutral ink surfaces and fine dividers keep the trading workspace calm, while a selected theme accent marks primary actions, selected controls, expected output, and contextual links. Amounts and fees use tabular number forms and clear token names.\n\nPool balances, quote details, recent activity, and the transaction receipt share this ledger language. Layered neutral surfaces group the input and settlement details; compact controls and plain Korean explanations keep the tool readable to first-time visitors.",
+    "keyCharacteristics": [
+      "Neutral surfaces with crisp dividing rules.",
+      "Tabular quantities with clear token units.",
+      "A user-selected accent for actions and key emphasis."
+    ],
+    "rules": [
+      {
+        "name": "The Accent Follows Attention Rule",
+        "body": "Use the selected theme accent for primary actions, selected appearance choices, expected output, focus, and contextual links; keep success and failure colors semantic.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ledger Divider Rule",
+        "body": "Use one-pixel dividers and neighboring neutral surfaces to separate quote and balance records without decorating each row as a separate card.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Number Voice Rule",
+        "body": "Keep quantities tabular; use the monospace stack for quote values, balances, fees, and signatures, with the token name kept explicit wherever direction can change.",
+        "section": "typography"
+      },
+      {
+        "name": "The Outline-First Depth Rule",
+        "body": "Use tonal grouping and thin borders for resting surfaces; reserve soft shadows for the open appearance menu and dialogs.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the selected accent for primary actions, focus, selected appearance choices, expected output, and contextual links.",
+      "Do align quote and reserve values in tabular numerals and keep token units explicit.",
+      "Do distinguish estimates from confirmed receipts through labels and transaction status."
+    ],
+    "donts": [
+      "Don't style title words as glossary links; the page title stays plain.",
+      "Don't present an estimate as confirmed output or test-network tokens as real asset value.",
+      "Don't replace the visible fee, slippage, and minimum-output rows with a single decorative price."
+    ]
+  }
+}
